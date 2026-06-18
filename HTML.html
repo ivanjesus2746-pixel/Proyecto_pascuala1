@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora IMC</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f3e5f5; /* Fondo lila claro */
+    padding: 20px;
+}
+
+.contenedor{
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px gray;
+}
+
+h1{
+    text-align: center;
+    color: #7b1fa2; /* Lila oscuro */
+}
+
+input{
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    border: 1px solid #ce93d8;
+    border-radius: 5px;
+}
+
+button{
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#calcular{
+    background-color: #9c27b0; /* Lila */
+    color: white;
+}
+
+#calcular:hover{
+    background-color: #7b1fa2;
+}
+
+#borrar{
+    background-color: #ba68c8; /* Lila claro */
+    color: white;
+}
+
+#borrar:hover{
+    background-color: #ab47bc;
+}
+
+#resultado{
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #6a1b9a;
+}
+</style>
+
+</head>
+<body>
+
+<div class="contenedor">
+
+<h1>Calculadora de IMC</h1>
+
+<label>Nombre:</label>
+<input type="text" id="nombre" placeholder="Escribe tu nombre">
+
+<label>Peso (kg):</label>
+<input type="number" id="peso">
+
+<label>Estatura (m):</label>
+<input type="number" id="estatura" step="0.01">
+
+<button id="calcular">Calcular IMC</button>
+<button id="borrar">Limpiar</button>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+
+document.getElementById("calcular").onclick = function(){
+
+    let nombre = document.getElementById("nombre").value;
+    let peso = parseFloat(document.getElementById("peso").value);
+    let estatura = parseFloat(document.getElementById("estatura").value);
+
+    if(nombre == "" || isNaN(peso) || isNaN(estatura)){
+        alert("Completa todos los campos.");
+        return;
+    }
+
+    let imc = peso / (estatura * estatura);
+    let mensaje = "";
+
+    if(imc < 18.5){
+        mensaje = "Bajo peso";
+    }
+    else if(imc < 25){
+        mensaje = "Peso normal";
+    }
+    else if(imc < 30){
+        mensaje = "Sobrepeso";
+    }
+    else{
+        mensaje = "Obesidad";
+    }
+
+    document.getElementById("resultado").innerHTML =
+    "Hola " + nombre +
+    "<br>Tu IMC es: " + imc.toFixed(2) +
+    "<br>Clasificación: " + mensaje;
+
+};
+
+document.getElementById("borrar").onclick = function(){
+    document.getElementById("nombre").value = "";
+    document.getElementById("peso").value = "";
+    document.getElementById("estatura").value = "";
+    document.getElementById("resultado").innerHTML = "";
+};
+
+</script>
+
+</body>
+</html>
